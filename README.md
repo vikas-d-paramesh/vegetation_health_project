@@ -92,3 +92,13 @@ python -m http.server 8000 --directory web
 Then, open your web browser and navigate to:  
 👉 **`http://localhost:8000`**
 
+### Option C: Run the Python Streamlit App (Recommended for Python/ML Evaluators)
+We also provide a full Python-based Streamlit application! To install Streamlit and launch it, run:
+```bash
+# 1. Install dependencies (including Streamlit)
+pip install -r requirements.txt
+
+# 2. Run the Streamlit app
+streamlit run app_streamlit.py
+```
+This will automatically launch the Streamlit frontend in your browser, running the actual scikit-learn Gradient Boosting model in real-time with beautiful diagnostics and charts!
