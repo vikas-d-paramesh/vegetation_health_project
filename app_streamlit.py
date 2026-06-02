@@ -58,22 +58,16 @@ st.markdown("""
 </style>
 """, unsafe_allow_html=True)
 
+from src.data_generator import generate_crop_data
+
 # 2. Data Loading & Model Cache
 @st.cache_resource
 def load_data_and_train_model():
     """
-    Loads simulated South African crop data, cleans it, and trains
-    the optimized Gradient Boosting Regressor model on the fly.
+    Generates simulated South African crop data in memory, cleans it,
+    and trains the optimized Gradient Boosting Regressor model on the fly.
     """
-    # Define paths
-    base_dir = os.path.dirname(os.path.abspath(__file__))
-    csv_path = os.path.join(base_dir, 'data', 'crop_type_mapping_south_africa.csv')
-    
-    if not os.path.exists(csv_path):
-        # Fallback if run from a different scope
-        csv_path = 'data/crop_type_mapping_south_africa.csv'
-        
-    df = pd.read_csv(csv_path)
+    df = generate_crop_data(num_plots=3000)
     
     # Preprocess
     features = ['ndvi', 'evi', 'savi']
